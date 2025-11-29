@@ -6,8 +6,14 @@ import 'core/ai/cactus_service.dart';
 import 'core/ai/hybrid_router.dart';
 import 'core/ai/openrouter_service.dart';
 import 'core/database/local_database.dart';
+import 'core/network/network_providers.dart';
+import 'features/auth/presentation/login_screen.dart';
+import 'features/auth/presentation/register_screen.dart';
+import 'features/home/presentation/home_screen.dart';
 import 'features/triage/domain/usecases/perform_triage.dart';
+import 'features/triage/presentation/symptom_input_screen.dart';
 import 'features/triage/presentation/voice_triage_screen.dart';
+import 'features/triage/presentation/emergency_screen.dart';
 
 /// Global Cactus service instance
 final cactusService = CactusService();
@@ -115,32 +121,87 @@ Future<void> _initializeServices() async {
   debugPrint('✅ ClinixAI Services Initialized');
 }
 
-class ClinixApp extends StatelessWidget {
+class ClinixApp extends ConsumerWidget {
   const ClinixApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authStateProvider);
+
     return MaterialApp(
       title: 'ClinixAI',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF00A86B), // Medical green
+          seedColor: const Color(0xFF006D77), // Medical teal
           brightness: Brightness.light,
         ),
-        fontFamily: 'NothingSans',
+        fontFamily: 'Inter',
+        cardTheme: CardTheme(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            elevation: 0,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF00A86B),
+          seedColor: const Color(0xFF006D77),
           brightness: Brightness.dark,
         ),
-        fontFamily: 'NothingSans',
+        fontFamily: 'Inter',
+        cardTheme: CardTheme(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            elevation: 0,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
       ),
       themeMode: ThemeMode.system,
-      home: const TriageTestScreen(),
+      home: authState.isAuthenticated
+          ? const HomeScreen()
+          : const LoginScreen(),
+      routes: {
+        '/login': (context) => const LoginScreen(),
+        '/register': (context) => const RegisterScreen(),
+        '/home': (context) => const HomeScreen(),
+        '/triage': (context) => const SymptomInputScreen(),
+        '/triage/voice': (context) => const VoiceTriageScreen(),
+        '/emergency': (context) => const EmergencyScreen(),
+        // TODO: Add more routes as screens are created
+      },
+      builder: (context, child) {
+        // Show loading screen while checking authentication
+        if (authState.isLoading) {
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
+
+        return child!;
+      },
     );
   }
 }
