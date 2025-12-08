@@ -1,0 +1,64 @@
+# ClinixAI Triage Service Dependencies
+# LangGraph-based AI inference pipeline
+
+# ==================== CORE ====================
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+python-dotenv==1.0.0
+
+# ==================== LANGGRAPH & LANGCHAIN ====================
+langgraph>=0.2.0
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-openai>=0.1.0
+langchain-anthropic>=0.1.0
+
+# ==================== AI/ML INFERENCE ====================
+huggingface-hub>=0.20.0
+
+# ==================== HTTP & ASYNC ====================
+httpx==0.26.0
+aiohttp>=3.9.1
+
+# ==================== DATABASE ====================
+asyncpg==0.29.0
+redis==5.0.1
+sqlalchemy[asyncio]==2.0.25
+alembic==1.13.1
+neo4j>=5.15.0
+
+# ==================== GRAPHRAG & PDF ====================
+langchain-experimental>=0.0.50
+langchain-community>=0.0.20
+pypdf>=4.0.0
+langchain-text-splitters>=0.0.1
+
+# ==================== AUTHENTICATION ====================
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+
+# ==================== AI PROVIDERS ====================
+openai>=1.10.0
+anthropic>=0.14.0
+
+# ==================== UTILITIES ====================
+python-json-logger>=2.0.7
+tenacity>=8.2.3
+numpy>=1.26.4
+
+# ==================== VECTOR EMBEDDINGS (for Semantic Search) ====================
+# Using CPU-only PyTorch for smaller download size and faster builds
+# Install PyTorch CPU first via pip index URL
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.2.2+cpu
+sentence-transformers>=2.2.2
+
+# ==================== FILE UPLOAD ====================
+python-multipart>=0.0.6
+aiofiles>=23.2.1
+
+# ==================== MONITORING ====================
+prometheus-client>=0.19.0
